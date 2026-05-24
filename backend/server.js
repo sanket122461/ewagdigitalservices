@@ -83,8 +83,8 @@ async function initDb() {
         await pool.query(createTableQuery);
 
     const createUsersTable = `
-      CREATE TABLE IF NOT EXISTS user
-      s (
+        import http from 'http'; 
+        import { Server } from 'socket.io'; 
         id INT AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
         email VARCHAR(255) UNIQUE NOT NULL,
@@ -158,16 +158,15 @@ app.post('/api/consultations', async (req, res) => {
         console.error('Database error:', error);
         res.status(500).json({
             error: 'Failed to add consultation'
-        });
-    }
-});
-
-// Update status
-app.put('/api/consultations/:id/status', async (req, res) => {
-    try {
-        const {
-            id
-        } = req.params;
+                const createUsersTable = `
+              CREATE TABLE IF NOT EXISTS users (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                name VARCHAR(255) NOT NULL,
+                email VARCHAR(255) UNIQUE NOT NULL,
+                password VARCHAR(255) NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+              )
+            `;
         const {
             status
         } = req.body;
